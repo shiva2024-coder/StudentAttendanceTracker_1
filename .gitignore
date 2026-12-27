@@ -1,0 +1,13 @@
+target/
+build/
+dist/
+node_modules/
+__pycache__/
+*.class
+*.pyc
+*.log
+log.txt
+logs/
+.env
+.env.*
+!.env.example

@@ -7,13 +7,13 @@ import java.sql.SQLException;
 /**
  * DBConnection – central place for JDBC connection setup.
  *
- * Change DB_URL / DB_USER / DB_PASS to match your MySQL setup.
+ * Set DB_URL, DB_USER and DB_PASS environment variables to match your MySQL setup.
  */
 public class DBConnection {
 
-    private static final String DB_URL  = "jdbc:mysql://localhost:3306/attendance_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASS = "Shivaleela@2003";   // ← change to your MySQL password
+    private static final String DB_URL  = optional("DB_URL", "jdbc:mysql://localhost:3306/attendance_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC");
+    private static final String DB_USER = optional("DB_USER", "root");
+    private static final String DB_PASS = System.getenv("DB_PASS");   // set DB_PASS before starting the server
 
     static {
         try {
@@ -21,6 +21,11 @@ public class DBConnection {
         } catch (ClassNotFoundException e) {
             throw new ExceptionInInitializerError("MySQL Driver not found: " + e.getMessage());
         }
+    }
+
+    private static String optional(String name, String fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isEmpty() ? fallback : value;
     }
 
     /** Returns a new JDBC connection. Caller is responsible for closing it. */
